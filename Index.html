@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUREX Hub - Server Script</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Prompt','Kanit',sans-serif}
+html,body{min-height:100%;background:#000;color:#fff}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px 12px}
+.background-container{position:fixed;inset:0;background-image:url('https://d36hbw14aib5lz.cloudfront.net/310519663912983484/V62PFR4nfH7ZfqFTzaQTet/products/3450008/image_af48dedd?Expires=1797753568&Signature=Sk6Fy5CG6tvPyuXm2ELMHSF~-eoT73SWbaIpIGhPbrt7bhDJ9PxWF2r4Vok3n3-FywJ449zG8xMxmOi2WCF5BoZJtwFmTfopp1Gnhp5HRP1lE63Z~7JVRII14Lj3iizVNG4Ed3VFZpMb~vHZWsIEO0ji0g-exHAdZWYNsjS8hvfngEPNz-L72sM5ozStDVNmvuLXwnIxYMcBkoRz77j~Vp413ZzHek4LqJPVltFUxSPzFcrZGB13GTpaKjksvcbg8MQyxvJu2uvvXwFah2wF9h4DD45EeEjO2Oxi6V0OkYG1NGpq4L5wNdFeTmI9crFfXM9UIZSoY874soatqDDjZQ__&Key-Pair-Id=K321XI5W1LNKUL');background-size:cover;background-position:center;z-index:0}
+.background-overlay{position:fixed;inset:0;background:rgba(3,7,18,.55);z-index:1}
+.page{position:relative;z-index:2;width:100%;max-width:500px}
+.main-card{background:rgba(8,14,28,.88);border:1.5px solid rgba(0,140,255,.6);border-radius:26px;padding:35px 24px;text-align:center;box-shadow:0 25px 50px #000,0 0 35px rgba(0,119,255,.35);backdrop-filter:blur(10px)}
+.icon-container{width:85px;height:85px;margin:0 auto 16px;background-image:url('https://d36hbw14aib5lz.cloudfront.net/310519663912983484/V62PFR4nfH7ZfqFTzaQTet/products/3450008/image_af48dedd?Expires=1797753568&Signature=Sk6Fy5CG6tvPyuXm2ELMHSF~-eoT73SWbaIpIGhPbrt7bhDJ9PxWF2r4Vok3n3-FywJ449zG8xMxmOi2WCF5BoZJtwFmTfopp1Gnhp5HRP1lE63Z~7JVRII14Lj3iizVNG4Ed3VFZpMb~vHZWsIEO0ji0g-exHAdZWYNsjS8hvfngEPNz-L72sM5ozStDVNmvuLXwnIxYMcBkoRz77j~Vp413ZzHek4LqJPVltFUxSPzFcrZGB13GTpaKjksvcbg8MQyxvJu2uvvXwFah2wF9h4DD45EeEjO2Oxi6V0OkYG1NGpq4L5wNdFeTmI9crFfXM9UIZSoY874soatqDDjZQ__&Key-Pair-Id=K321XI5W1LNKUL');background-size:cover;background-position:center;border:2px solid #008fff;border-radius:50%;box-shadow:0 0 25px #007fff}
+.title-text{font-size:21px;font-weight:700;margin-bottom:20px}
+.title-text span{color:#00a2ff;text-shadow:0 0 12px #0088ff}
+.script-box{display:flex;align-items:center;background:rgba(0,0,0,.75);border:1.5px solid rgba(0,120,255,.5);border-radius:14px;padding:12px;margin:17px 0;gap:8px}
+.script-code{color:#38bdf8;font-family:monospace;font-size:12px;white-space:nowrap;overflow-x:auto;text-align:left;flex:1}
+.copy-btn,.discord-btn{display:flex;align-items:center;justify-content:center;gap:7px;color:white;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid rgba(0,180,255,.7)}
+.copy-btn{background:linear-gradient(135deg,#0066ff,#0033aa)}
+.discord-btn{width:100%;background:linear-gradient(135deg,#5865F2,#3c45a5);margin:18px 0 15px}
+.footer-branding{color:#94a3b8;font-size:11.5px;letter-spacing:1.5px;font-weight:600}
+.status{font-size:12px;color:#93c5fd;line-height:1.7;overflow-wrap:anywhere;margin-top:12px}
+.admin-card{display:none;margin-top:17px;padding:22px;background:rgba(8,14,28,.94);border:1px solid rgba(0,140,255,.6);border-radius:20px;text-align:left}
+.admin-card.show{display:block}
+.admin-title{color:#38bdf8;font-size:18px;font-weight:700;margin-bottom:15px}
+.field{width:100%;background:#030712;color:white;border:1px solid #174b78;border-radius:10px;padding:12px;margin:7px 0 13px;outline:none;font-size:14px}
+.field:focus{border-color:#00a2ff}
+textarea.field{height:180px;resize:vertical;font-family:monospace;font-size:13px}
+.action-btn{width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#0066ff,#0033aa);color:white;font-weight:700;font-size:14px;margin-top:8px;cursor:pointer}
+.action-btn:disabled{opacity:.5}
+.secondary-btn{background:#17243b;border:1px solid #24517d}
+.small-btn{margin-top:13px;background:transparent;color:#93c5fd;border:1px solid #24517d;border-radius:9px;padding:9px 15px;cursor:pointer}
+.url{display:block;color:#38bdf8;font-size:12px;overflow-wrap:anywhere;margin-top:10px;text-align:left}
+.hidden{display:none!important}
+@media(max-width:420px){.main-card{padding:27px 15px}.admin-card{padding:17px}.copy-btn{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="background-container"></div>
+<div class="background-overlay"></div>
+
+<div class="page">
+<section class="main-card">
+<div class="icon-container"></div>
+<div class="title-text">สคริปต์นี้ถูกป้องกันโดย<br><span>AUREX Hub</span></div>
+
+<div id="loading" class="status">กำลังเชื่อมต่อ Server...</div>
+
+<div id="online" class="hidden">
+<div style="color:#22c55e;font-size:13px;margin-bottom:10px">
+<i class="fa-solid fa-circle-check"></i> SCRIPT ONLINE
+</div>
+<div id="scriptNameDisplay" style="font-weight:600"></div>
+<div class="script-box">
+<div class="script-code" id="scriptText"></div>
+<button class="copy-btn" id="copyBtn">
+<i class="fa-solid fa-copy"></i> คัดลอก
+</button>
+</div>
+<a class="url" id="scriptUrl" target="_blank" rel="noopener"></a>
+</div>
+
+<div id="empty" class="hidden">
+<div style="color:#fbbf24;font-size:13px">
+<i class="fa-solid fa-clock"></i> รอแอดมินตั้งค่า Script
+</div>
+</div>
+
+<a href="https://discord.gg/3g8tta9tX" target="_blank" rel="noopener" class="discord-btn">
+<i class="fa-brands fa-discord" style="font-size:19px"></i>
+DISCORD AUREX Hub
+</a>
+
+<div class="footer-branding">ADMIN MANAGED SYSTEM</div>
+<button class="small-btn" id="manageBtn">จัดการ Script (Admin)</button>
+<div class="status" id="mainStatus"></div>
+</section>
+
+<section class="admin-card" id="adminPanel">
+<div class="admin-title"><i class="fa-solid fa-shield-halved"></i> Server Script Manager</div>
+
+<label>Admin Token</label>
+<input class="field" id="token" type="password" placeholder="ใส่ Admin Token">
+
+<label>ชื่อ Script</label>
+<input class="field" id="name" placeholder="เช่น AUREX Main Script">
+
+<label>Lua Code</label>
+<textarea class="field" id="code" spellcheck="false" placeholder="วาง Lua Script ที่นี่"></textarea>
+
+<button class="action-btn" id="saveBtn">บันทึก Script</button>
+<button class="action-btn secondary-btn" id="closeBtn">ปิดหน้าจัดการ</button>
+<div class="status" id="adminStatus"></div>
+</section>
+</div>
+
+<script>
+const API_BASE = "https://aurex-hub-api.mahiijjsijitjjj.workers.dev";
+
+const $ = id => document.getElementById(id);
+let activeId = null;
+let activeURL = null;
+let adminToken = "";
+
+async function request(path, options = {}) {
+  const headers = new Headers(options.headers || {});
+  headers.set("Accept", "application/json, text/plain");
+  if (options.body) headers.set("Content-Type", "application/json");
+  if (adminToken) headers.set("Authorization", "Bearer " + adminToken);
+
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers,
+    mode: "cors",
+    cache: "no-store"
+  });
+
+  const type = response.headers.get("content-type") || "";
+  const raw = await response.text();
+  let data = raw;
+
+  if (type.includes("application/json")) {
+    try { data = JSON.parse(raw); }
+    catch { throw new Error("API ส่ง JSON ไม่ถูกต้อง"); }
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      "HTTP " + response.status + ": " +
+      (typeof data === "object" ? data.error || data.message : data)
+    );
+  }
+  return data;
+}
+
+function status(id, message, error = false) {
+  $(id).textContent = message;
+  $(id).style.color = error ? "#f87171" : "#38bdf8";
+}
+
+function showOnline(meta) {
+  activeId = meta.id;
+  activeURL = meta.url || API_BASE + "/api/scripts/" + encodeURIComponent(meta.id);
+
+  $("loading").classList.add("hidden");
+  $("empty").classList.add("hidden");
+  $("online").classList.remove("hidden");
+  $("scriptNameDisplay").textContent = meta.name || "AUREX Script";
+  $("scriptText").textContent = 'loadstring(game:HttpGet("' + activeURL + '"))()';
+  $("scriptUrl").textContent = activeURL;
+  $("scriptUrl").href = activeURL;
+}
+
+async function refresh() {
+  try {
+    $("loading").textContent = "กำลังโหลด Script จากฐานข้อมูล...";
+    const meta = await request("/api/active");
+
+    if (!meta.id) throw new Error("ข้อมูล Script ไม่ถูกต้อง");
+    showOnline(meta);
+  } catch (error) {
+    $("loading").classList.add("hidden");
+
+    if (error.message.includes("HTTP 404")) {
+      $("empty").classList.remove("hidden");
+      return;
+    }
+
+    status("mainStatus", error.message, true);
+  }
+}
+
+$("manageBtn").addEventListener("click", async () => {
+  $("adminPanel").classList.toggle("show");
+
+  if (activeId) {
+    try {
+      const code = await request("/api/scripts/" + encodeURIComponent(activeId));
+      $("code").value = code;
+      $("name").value = $("scriptNameDisplay").textContent;
+    } catch (error) {
+      status("adminStatus", error.message, true);
+    }
+  }
+});
+
+$("closeBtn").addEventListener("click", () => {
+  $("adminPanel").classList.remove("show");
+  adminToken = "";
+  $("token").value = "";
+});
+
+$("saveBtn").addEventListener("click", async () => {
+  const token = $("token").value.trim();
+  const name = $("name").value.trim();
+  const code = $("code").value;
+
+  if (!token || !code.trim()) {
+    status("adminStatus", "กรุณาใส่ Admin Token และ Lua Code", true);
+    return;
+  }
+
+  adminToken = token;
+  $("saveBtn").disabled = true;
+  status("adminStatus", "กำลังบันทึกลง Server...");
+
+  try {
+    let result;
+
+    if (activeId) {
+      result = await request("/api/scripts/" + encodeURIComponent(activeId), {
+        method: "PUT",
+        body: JSON.stringify({ name, code })
+      });
+    } else {
+      result = await request("/api/scripts", {
+        method: "POST",
+        body: JSON.stringify({ name, code })
+      });
+    }
+
+    status("adminStatus", "บันทึกสำเร็จ!");
+    await refresh();
+
+    $("adminPanel").classList.remove("show");
+    $("token").value = "";
+    adminToken = "";
+    $("code").value = "";
+  } catch (error) {
+    status("adminStatus", error.message, true);
+    adminToken = "";
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("scriptText").textContent);
+    status("mainStatus", "คัดลอก Script สำเร็จ");
+  } catch {
+    status("mainStatus", "ไม่สามารถคัดลอกได้ กรุณาเปิดผ่าน HTTPS", true);
+  }
+});
+
+refresh();
+</script>
+</body>
+</html>
